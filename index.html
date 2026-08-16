@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Digital Beranimasi</title>
+    <style>
+        /* 1. ANIMASI GRADASI WARNA BACKGROUND */
+        @keyframes gantiWarna {
+            0% { background-color: #fdf6f0; }
+            50% { background-color: #faece3; }
+            100% { background-color: #fdf6f0; }
+        }
+
+        /* 2. ANIMASI KARTU MUNCUL PERLAHAN (FADE-IN) */
+        @keyframes munculHalus {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 3. ANIMASI TOMBOL BERDENYUT */
+        @keyframes denyutTombol {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(179, 139, 109, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(179, 139, 109, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(179, 139, 109, 0); }
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            animation: gantiWarna 10s ease-in-out infinite;
+        }
+
+        .card {
+            background-color: #ffffff;
+            max-width: 450px;
+            width: 90%;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 1px solid #f1e4dc;
+            position: relative;
+            margin: 20px 0;
+            animation: munculHalus 1.5s ease-out;
+        }
+        
+        .foto-pengantin {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fbf1e9;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 15px auto;
+            transition: transform 0.5s ease;
+        }
+        .foto-pengantin:hover {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        h1 {
+            font-family: 'Georgia', serif;
+            color: #b38b6d;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        .bintang { color: #b38b6d; margin: 15px 0; font-size: 18px; }
+        .tanggal { font-weight: bold; letter-spacing: 1px; margin: 20px 0; color: #6b6b6b; }
+        
+        .tamu-box {
+            background-color: #fbf1e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px dashed #b38b6d;
+        }
+        .nama-tamu {
+            font-size: 18px;
+            font-weight: bold;
+            color: #b38b6d;
+            margin-top: 5px;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+            background: #fdf6f0;
+            padding: 15px;
+            border-radius: 12px;
+        }
+        .countdown-box { text-align: center; }
+        .countdown-angka { font-size: 20px; font-weight: bold; color: #b38b6d; display: block; }
+        .countdown-label { font-size: 11px; text-transform: uppercase; color: #8a8a8a; }
+
+        .btn {
+            background-color: #b38b6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 14px;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            animation: denyutTombol 2s infinite;
+        }
+        
+        .music-control {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #b38b6d;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://soundhelix.com" type="audio/mp3">
+    </audio>
+
+    <div class="card">
+        <button class="music-control" id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+        <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 2px;">The Wedding of</p>
+        
+        <img src="foto.jpg" alt="Foto Pengantin" class="foto-pengantin">
+
+        <h1>Budi & Ani</h1>
+        
+        <div class="bintang">✦ 🤍 ✦</div>
+
+        <div class="tamu-box">
+            <p style="margin: 0; font-size: 13px; color: #8a8a8a;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <div id="namaTamu" class="nama-tamu">Nama Tamu</div>
+        </div>
+        
+        <p>Tanpa mengurangi rasa hormat, kami mengundang Anda untuk menghadiri hari bahagia kami.</p>
+        
+        <div class="tanggal">
+            MINGGU, 18 OKTOBER 2026 <br>
+            Pukul 09.00 WIB - Selesai
+        </div>
+
+        <div class="countdown-container">
+            <div class="countdown-box"><span class="countdown-angka" id="hari">00</span><span class="countdown-label">Hari</span></div>
+            <div class="countdown-box"><span class="countdown-angka" id="jam">00</span><span class="countdown-label">Jam</span></div>
+            <div class="countdown-box"><span class="countdown-angka" id="menit">00</span><span class="countdown-label">Menit</span></div>
+            <div class="countdown-box"><span class="countdown-angka" id="detik">00</span><span class="countdown-label">Detik</span></div>
+        </div>
+        
+        <!-- KOTAK REKENING -->
+        <div style="background-color: #fbf1e9; padding: 20px; border-radius: 15px; margin: 25px 0; border: 1px solid #b38b6d;">
+            <h3 style="font-family: 'Georgia', serif; color: #b38b6d; margin-top: 0; font-size: 16px;">Amplop Digital</h3>
+            <div style="font-weight: bold; font-size: 14px; color: #4a4a4a;">BANK BCA</div>
+            <div style="font-size: 16px; color: #b38b6d; font-weight: bold; letter-spacing: 1px;">1234567890</div>
+            <div style="font-size: 12px; color: #8a8a8a; font-style: italic;">a.n. Budi Setiawan</div>
+        </div>
+        
+        <button onclick="mulaiUndangan()" id="btnBuka" class="btn">Buka Undangan & Map</button>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const nama = urlParams.get('to');
+        if (nama) {
+            document.getElementById('namaTamu').innerText = decodeURIComponent(nama);
+        } else {
+            document.getElementById('namaTamu').innerText = "Teman-teman Sekalian";
+        }
+
+        const musik = document.getElementById("bgMusic");
+        const musicBtn = document.getElementById("musicBtn");
+
+        function mulaiUndangan() {
+            musik.play().catch(error => console.log("Izin audio diperlukan"));
+            window.open("https://google.com", "_blank");
+        }
+
+        function toggleMusic() {
+            if (musik.paused) {
+                musik.play();
+                musicBtn.innerText = "🎵";
+            } else {
+                musik.pause();
+                musicBtn.innerText = "🔇";
+            }
+        }
+
+        const tanggalTarget = new Date("October 18, 2026 09:00:00").getTime();
+        const hitungMundur = setInterval(function() {
+            const sekarang = new Date().getTime();
+            const selisih = tanggalTarget - sekarang;
+            const hari = Math.floor(selisih / (1000 * 60 * 60 * 24));
+            const jam = Math.floor((selisih % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const menit = Math.floor((selisih % (1000 * 60 * 60)) / (1000 * 60));
+            const detik = Math.floor((selisih % (1000 * 60)) / 1000);
+            document.getElementById("hari").innerText = hari;
+            document.getElementById("jam").innerText = jam;
+            document.getElementById("menit").innerText = menit;
+            document.getElementById("detik").innerText = detik;
+            if (selisih < 0) {
+                clearInterval(hitungMundur);
+                document.getElementById("hari").innerText = "00";
+                document.getElementById("jam").innerText = "00";
+                document.getElementById("menit").innerText = "00";
+                document.getElementById("detik").innerText = "00";
+            }
+        }, 1000);
+    </script>
+</body>
+  </html>
